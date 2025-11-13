@@ -1,0 +1,429 @@
+{
+  "examId": "feba5b99-2c41-411f-9987-34c81c2de25d",
+  "sections": {
+    "pasco-assessment": {
+      "sectionId": "6ff033f7-0b1f-11f0-a8a3-7efae5683948",
+      "sectionName": "PASCO Assessment",
+      "sectionSlug": "pasco-assessment",
+      "totalQuestions": 7,
+      "attemptedQuestions": 0,
+      "correctAnswers": 0,
+      "percentage": 0,
+      "averageConfidence": 0,
+      "subjectWiseResults": [
+        {
+          "name": "PASCO Assessment",
+          "slug": "pasco-assessment",
+          "total": 7,
+          "correct": 0,
+          "attempted": 0,
+          "confidence": 0,
+          "accuracy": 0,
+          "averageConfidence": 0
+        }
+      ],
+      "questions": [
+        {
+          "question": "A company's profits increased by 15% in 2022 and decreased by 10% in 2023. What is the approximate net percentage change in profits over the two years?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 2,
+          "confidenceLevel": 0,
+          "subject": "PASCO Assessment",
+          "subjectSlug": "pasco-assessment",
+          "topic": "Analytical Ability"
+        },
+        {
+          "question": "A bakery sells only cakes and pies. On Monday, they sold twice as many cakes as pies. On Tuesday, they sold 10 fewer cakes than on Monday, and 5 more pies than on Monday. If they sold a total of 50 cakes and pies on Monday, how many cakes did they sell on Tuesday?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 1,
+          "confidenceLevel": 0,
+          "subject": "PASCO Assessment",
+          "subjectSlug": "pasco-assessment",
+          "topic": "Logical Reasoning"
+        },
+        {
+          "question": "A company is deciding whether to invest in a new marketing campaign. Initial market research indicates a potential increase in sales, but there's also a risk of negative publicity if the campaign is perceived as insensitive. Which of the following approaches best represents critical thinking in this scenario?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 2,
+          "confidenceLevel": 0,
+          "subject": "PASCO Assessment",
+          "subjectSlug": "pasco-assessment",
+          "topic": "Critical Thinking"
+        },
+        {
+          "question": "When facing a complex decision with multiple stakeholders and conflicting priorities, which of the following approaches is MOST effective?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 2,
+          "confidenceLevel": 0,
+          "subject": "PASCO Assessment",
+          "subjectSlug": "pasco-assessment",
+          "topic": "Decision Making"
+        },
+        {
+          "question": "Which of the following is the MOST accurate definition of 'abstraction' in pattern recognition?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 1,
+          "confidenceLevel": 0,
+          "subject": "PASCO Assessment",
+          "subjectSlug": "pasco-assessment",
+          "topic": "Pattern Recognition"
+        },
+        {
+          "question": "A cube is painted red on all its faces. It is then cut into 27 smaller cubes of equal size. How many of the smaller cubes will have only one face painted red?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 1,
+          "confidenceLevel": 0,
+          "subject": "PASCO Assessment",
+          "subjectSlug": "pasco-assessment",
+          "topic": "Spatial Ability"
+        },
+        {
+          "question": "Which of the following is the MOST effective strategy for encoding new information into long-term memory?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 2,
+          "confidenceLevel": 0,
+          "subject": "PASCO Assessment",
+          "subjectSlug": "pasco-assessment",
+          "topic": "Memory"
+        }
+      ]
+    },
+    "vark-assessment": {
+      "sectionId": "4f0e5b3c-0b1a-11f0-a8a3-7efae5683948",
+      "sectionName": "VARK Assessment",
+      "sectionSlug": "vark-assessment",
+      "totalQuestions": 4,
+      "attemptedQuestions": 0,
+      "correctAnswers": 0,
+      "percentage": 0,
+      "averageConfidence": 0,
+      "subjectWiseResults": [
+        {
+          "name": "VARK Learning Styles",
+          "slug": "vark-learning-styles",
+          "total": 4,
+          "correct": 0,
+          "attempted": 0,
+          "confidence": 0,
+          "accuracy": 0,
+          "averageConfidence": 0
+        }
+      ],
+      "questions": [
+        {
+          "question": "Which of the following study methods would MOST effectively cater to a kinesthetic learner?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 2,
+          "confidenceLevel": 0,
+          "subject": "VARK Learning Styles",
+          "subjectSlug": "vark-learning-styles",
+          "topic": "Kinesthetic Learning"
+        },
+        {
+          "question": "When trying to understand a complex process, which of the following study methods would a visual learner MOST likely prefer?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 2,
+          "confidenceLevel": 0,
+          "subject": "VARK Learning Styles",
+          "subjectSlug": "vark-learning-styles",
+          "topic": "Visual Learning"
+        },
+        {
+          "question": "Which of the following study methods would be MOST effective for an auditory learner preparing for an exam?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 2,
+          "confidenceLevel": 0,
+          "subject": "VARK Learning Styles",
+          "subjectSlug": "vark-learning-styles",
+          "topic": "Auditory Learning"
+        },
+        {
+          "question": "When reading a complex or technical document, which strategy is MOST effective for a reading-oriented learner to maximize understanding and retention?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 2,
+          "confidenceLevel": 0,
+          "subject": "VARK Learning Styles",
+          "subjectSlug": "vark-learning-styles",
+          "topic": "Reading Learning"
+        }
+      ]
+    },
+    "subject-knowledge": {
+      "sectionId": "8e6e9efb-0b1f-11f0-a8a3-7efae5683948",
+      "sectionName": "Subject Knowledge",
+      "sectionSlug": "subject-knowledge",
+      "totalQuestions": 7,
+      "attemptedQuestions": 1,
+      "correctAnswers": 0,
+      "percentage": 0,
+      "averageConfidence": 0,
+      "subjectWiseResults": [
+        {
+          "name": "ART AND CULTURE",
+          "slug": "art-and-culture",
+          "total": 1,
+          "correct": 0,
+          "attempted": 0,
+          "confidence": 0,
+          "accuracy": 0,
+          "averageConfidence": 0
+        },
+        {
+          "name": "INFORMATION TECHNOLOGY",
+          "slug": "information-technology",
+          "total": 1,
+          "correct": 0,
+          "attempted": 0,
+          "confidence": 0,
+          "accuracy": 0,
+          "averageConfidence": 0
+        },
+        {
+          "name": "GEOGRAPHY",
+          "slug": "geography",
+          "total": 1,
+          "correct": 0,
+          "attempted": 0,
+          "confidence": 0,
+          "accuracy": 0,
+          "averageConfidence": 0
+        },
+        {
+          "name": "INTELLECTUAL PROPERTY RIGHTS",
+          "slug": "intellectual-property-rights",
+          "total": 1,
+          "correct": 0,
+          "attempted": 1,
+          "confidence": 0,
+          "accuracy": 0,
+          "averageConfidence": 0
+        },
+        {
+          "name": "ECONOMY",
+          "slug": "economy",
+          "total": 1,
+          "correct": 0,
+          "attempted": 0,
+          "confidence": 0,
+          "accuracy": 0,
+          "averageConfidence": 0
+        },
+        {
+          "name": "HEALTH SECTOR",
+          "slug": "health-sector",
+          "total": 1,
+          "correct": 0,
+          "attempted": 0,
+          "confidence": 0,
+          "accuracy": 0,
+          "averageConfidence": 0
+        },
+        {
+          "name": "MEDIEVAL HISTORY",
+          "slug": "medieval-history",
+          "total": 1,
+          "correct": 0,
+          "attempted": 0,
+          "confidence": 0,
+          "accuracy": 0,
+          "averageConfidence": 0
+        }
+      ],
+      "questions": [
+        {
+          "question": "Which of these is a long narrative poem usually detailing the adventures of a hero?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 2,
+          "confidenceLevel": 0,
+          "subject": "ART AND CULTURE",
+          "subjectSlug": "art-and-culture",
+          "topic": "LITERATURE"
+        },
+        {
+          "question": "Which of the following is a common type of computer memory used for short-term data storage?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 2,
+          "confidenceLevel": 0,
+          "subject": "INFORMATION TECHNOLOGY",
+          "subjectSlug": "information-technology",
+          "topic": "Technology"
+        },
+        {
+          "question": "Which of the following is the best definition of geography?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 3,
+          "confidenceLevel": 0,
+          "subject": "GEOGRAPHY",
+          "subjectSlug": "geography",
+          "topic": "INTRODUCTION"
+        },
+        {
+          "question": "Which of the following is NOT a type of Intellectual Property Right?",
+          "isCorrect": false,
+          "selectedOption": 1,
+          "correctOption": 3,
+          "confidenceLevel": 0,
+          "subject": "INTELLECTUAL PROPERTY RIGHTS",
+          "subjectSlug": "intellectual-property-rights",
+          "topic": "IPR"
+        },
+        {
+          "question": "Which of the following is the MOST basic goal of skill development programs?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 1,
+          "confidenceLevel": 0,
+          "subject": "ECONOMY",
+          "subjectSlug": "economy",
+          "topic": "Skill Develoment"
+        },
+        {
+          "question": "Which of the following is the MOST effective way to prevent the spread of many communicable diseases?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 2,
+          "confidenceLevel": 0,
+          "subject": "HEALTH SECTOR",
+          "subjectSlug": "health-sector",
+          "topic": "Communicable diseases"
+        },
+        {
+          "question": "Who was the founder of the Kakatiya dynasty?",
+          "isCorrect": false,
+          "selectedOption": null,
+          "correctOption": 2,
+          "confidenceLevel": 0,
+          "subject": "MEDIEVAL HISTORY",
+          "subjectSlug": "medieval-history",
+          "topic": "KAKATIYA KINGDOM"
+        }
+      ]
+    }
+  },
+  "overall": {
+    "totalQuestions": 18,
+    "totalAttempted": 1,
+    "totalCorrect": 0,
+    "percentage": 0,
+    "proficiencyLevel": "Needs Improvement",
+    "averageConfidence": 0,
+    "sectionWiseAnalysis": [
+      {
+        "sectionId": "6ff033f7-0b1f-11f0-a8a3-7efae5683948",
+        "sectionName": "PASCO Assessment",
+        "sectionSlug": "pasco-assessment",
+        "accuracy": 0,
+        "confidence": 0,
+        "proficiency": "Needs Improvement"
+      },
+      {
+        "sectionId": "4f0e5b3c-0b1a-11f0-a8a3-7efae5683948",
+        "sectionName": "VARK Assessment",
+        "sectionSlug": "vark-assessment",
+        "accuracy": 0,
+        "confidence": 0,
+        "proficiency": "Needs Improvement"
+      },
+      {
+        "sectionId": "8e6e9efb-0b1f-11f0-a8a3-7efae5683948",
+        "sectionName": "Subject Knowledge",
+        "sectionSlug": "subject-knowledge",
+        "accuracy": 0,
+        "confidence": 0,
+        "proficiency": "Needs Improvement"
+      }
+    ],
+    "timeEfficiency": {
+      "totalTimeUsed": 58,
+      "averageTimePerQuestion": 58,
+      "timeManagementScore": 100
+    }
+  },
+  "timeMetrics": {
+    "totalTimeUsed": 58,
+    "averageTimePerQuestion": 58,
+    "startTime": "2025-06-25T11:24:21.629Z",
+    "endTime": "2025-06-25T11:25:19.801Z",
+    "submitTime": "2025-06-25T11:25:19.801Z"
+  },
+  "timeDistribution": {
+    "reading": 23,
+    "analysis": 15,
+    "answerSelection": 15,
+    "review": 6,
+    "readingPercentage": 40,
+    "analysisPercentage": 25,
+    "answerSelectionPercentage": 25,
+    "reviewPercentage": 10
+  },
+  "skillMastery": {
+    "knowledgeDepth": 0,
+    "timeManagement": 100,
+    "answerQuality": 0
+  },
+  "userExamId": "e47ddfda-d11c-4378-b948-bf5f3a653e5f",
+  "insightsResponse": {
+    "data": {
+      "skill_breakdown": {
+        "logical_reasoning": 83.33,
+        "analytical_ability": 66.67,
+        "memory": 100,
+        "spatial_ability": 100,
+        "decision_making": 100,
+        "pattern_recognition": 100,
+        "critical_thinking": 100,
+        "reading_comprehension": 100,
+        "general_knowledge": 83.33,
+        "learning_styles": 100
+      },
+      "strengths": [
+        "Memory Encoding and Recall",
+        "Spatial Reasoning (Cube Problem)",
+        "Decision Making in Complex Situations",
+        "Pattern Recognition",
+        "Critical Thinking Application",
+        "Understanding Learning Styles (Kinesthetic)",
+        "Understanding Learning Styles (Visual)",
+        "Understanding Learning Styles (Auditory)",
+        "Understanding Learning Styles (Reading/Writing)",
+        "Identifying Computer Memory Types (RAM)"
+      ],
+      "areas_to_improve": [
+        "Speed in percentage-based math problems",
+        "Precision in multi-step word problems",
+        "Application of logic to general knowledge questions",
+        "Time management when dealing with multi-step analytical questions",
+        "Quick Identification of Intellectual Property types"
+      ],
+      "recommendations": [
+        "Practice mental math techniques for percentage calculations.",
+        "Break down word problems into smaller, manageable steps.",
+        "Review fundamental concepts in areas of general knowledge.",
+        "Simulate exam conditions to improve time management skills.",
+        "Use flashcards or spaced repetition to reinforce memory of key terms and definitions.",
+        "Actively connect new information to existing knowledge through analogies.",
+        "Develop visual aids like diagrams and flowcharts to improve comprehension of complex processes.",
+        "Engage in group discussions to improve understanding and retention through auditory learning.",
+        "Create detailed summaries and outlines to consolidate information effectively.",
+        "Regularly solve logic puzzles to improve logical reasoning abilities."
+      ],
+      "cognitive_strength_summary": "You demonstrate exceptional strengths in memory, spatial reasoning, decision-making, pattern recognition, critical thinking and understanding and leveraging learning styles. Your strengths are invaluable in competitive exams. Memory skills will aid information recall, spatial reasoning aids in visual questions, and strong decision-making coupled with critical thinking will aid in analyzing complex scenarios and selecting the optimal answer. Focus on time management to ensure you can leverage your cognitive abilities effectively under pressure."
+    },
+    "message": "Insights Generated Successfully",
+    "status": "Success"
+  }
+}

@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand-primary: #094d88;
+  --color-brand-secondary: #10ac8b;
+  --color-brand-accent: #0a7d64;
+  --color-brand-dark: #063456;
+  --color-brand-light: #e6f3ff;
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  .grid-auto-fit {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
+  }
+
+  .animate-gradient {
+    animation: gradient 3s linear infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(9, 77, 136, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(9, 77, 136, 0.4);
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.card-flip {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-flip:hover {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  backface-visibility: hidden;
+  position: absolute;
+  inset: 0;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* Interactive Background Animation */
+.animated-background {
+  background: linear-gradient(
+    -45deg,
+    var(--color-brand-primary),
+    var(--color-brand-secondary),
+    var(--color-brand-accent),
+    var(--color-brand-dark)
+  );
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+  height: 100vh;
+}
+
+.floating-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float-particle 6s ease-in-out infinite;
+  opacity: 0.6;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+}
+
+@keyframes float-particle {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(50px, -50px) rotate(90deg);
+  }
+  50% {
+    transform: translate(100px, 0) rotate(180deg);
+  }
+  75% {
+    transform: translate(50px, 50px) rotate(270deg);
+  }
+}
+
+.particle-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.glow-effect {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(9, 77, 136, 0.2), transparent 70%);
+  animation: glow-move 10s linear infinite;
+}
+
+@keyframes glow-move {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-30%, -30%) scale(1.5);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+}
+
+.mesh-gradient {
+  background-image: radial-gradient(at 40% 20%, rgba(9, 77, 136, 0.4) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(16, 172, 139, 0.4) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(10, 125, 100, 0.4) 0px, transparent 50%),
+    radial-gradient(at 80% 50%, rgba(6, 52, 86, 0.4) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(9, 77, 136, 0.4) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(16, 172, 139, 0.4) 0px, transparent 50%),
+    radial-gradient(at 0% 0%, rgba(10, 125, 100, 0.4) 0px, transparent 50%);
+}
+
+/* Primary Button Styles */
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-gradient-to-r from-brand-primary to-brand-secondary text-white rounded-lg 
+           hover:from-brand-secondary hover:to-brand-accent transition-all duration-300 
+           shadow-sm hover:shadow-md;
+  }
+  .btn-primary-outline {
+    @apply border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground;
+  }
+  .btn-secondary {
+    @apply bg-[--color-brand-primary] text-white rounded-lg hover:bg-[#10ac8b] transition-colors;
+  }
+
+  .input-primary {
+    @apply border-2 border-gray-200 rounded-lg focus:border-brand-primary focus-visible:border-brand-primary outline-none active:border-brand-primary hover:border-brand-primary text-base text-gray-700 placeholder:text-gray-400 placeholder:text-base autofill:bg-white autofill:text-gray-700 autofill:placeholder:text-gray-400 min-h-[44px] disabled:opacity-50 disabled:bg-gray-200 read-only:bg-gray-200 read-only:opacity-50 read-only:cursor-text disabled:cursor-not-allowed read-only:text-gray-600;
+  }
+
+  .card-primary {
+    @apply bg-white rounded-xl shadow-sm hover:shadow-md transition-all duration-300
+           border border-gray-200/50;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

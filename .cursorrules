@@ -1,0 +1,590 @@
+# Cursor Rules for Edgeup AI - React TypeScript Project
+
+## Project Overview
+
+This is a React TypeScript application with Redux Toolkit, Tailwind CSS, Framer Motion, and various AI/ML integrations. The project follows modern React patterns and best practices.
+
+## Code Style & Standards
+
+### TypeScript
+
+- Always use TypeScript for all new files
+- Prefer interfaces over types for object shapes
+- Use strict type checking
+- Avoid `any` type - use proper typing or `unknown`
+- Use generic types when appropriate
+- Prefer union types over enums for simple cases
+
+### React Components
+
+- Use functional components with hooks
+- Prefer named exports over default exports
+- Use proper prop interfaces for all components
+- Implement proper error boundaries
+- Use React.memo() for performance optimization when needed
+- Follow the single responsibility principle
+
+### State Management
+
+- Use Redux Toolkit for global state
+- Use local state (useState) for component-specific state
+- Use Zustand for simple state management when appropriate
+- Implement proper loading and error states
+
+### Error Handling
+
+- NEVER use `alert()` for error messages
+- Use toast notifications (sonner) for user feedback
+- Implement proper try-catch blocks
+- Use error boundaries for React component errors
+- Log errors to console for debugging
+- Provide meaningful error messages to users
+
+### API Calls
+
+- Use RTK Query for API calls
+- Implement proper loading states
+- Handle errors gracefully with user-friendly messages
+- Use optimistic updates when appropriate
+- Implement retry logic for failed requests
+
+### Styling
+
+- Use Tailwind CSS for styling
+- Follow mobile-first responsive design
+- Use CSS variables for theme colors
+- Implement dark mode support
+- Use consistent spacing and typography
+
+### File Organization
+
+- Group related files in directories
+- Use index files for clean imports
+- Follow consistent naming conventions
+- Separate concerns (components, hooks, utils, types)
+
+## Specific Patterns
+
+### Error Handling Pattern
+
+```typescript
+// ✅ Good - Use toast notifications
+try {
+  const result = await apiCall();
+  toast.success("Operation successful");
+} catch (error) {
+  console.error("Error details:", error);
+  toast.error("Something went wrong. Please try again.");
+}
+
+// ❌ Bad - Don't use alert
+try {
+  const result = await apiCall();
+} catch (error) {
+  alert("Error occurred"); // NEVER do this
+}
+```
+
+### Component Structure
+
+```typescript
+interface ComponentProps {
+  title: string;
+  onAction?: () => void;
+  isLoading?: boolean;
+}
+
+export const Component: React.FC<ComponentProps> = ({ title, onAction, isLoading = false }) => {
+  // Component logic here
+};
+```
+
+### API Service Pattern
+
+```typescript
+// Use RTK Query for API calls
+export const apiSlice = createApi({
+  reducerPath: "api",
+  baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
+  endpoints: (builder) => ({
+    getData: builder.query<DataType, void>({
+      query: () => "data",
+      // Handle errors properly
+      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+        try {
+          await queryFulfilled;
+        } catch (error) {
+          console.error("API Error:", error);
+        }
+      }
+    })
+  })
+});
+```
+
+### Loading States
+
+```typescript
+// Always implement proper loading states
+const { data, isLoading, error } = useGetDataQuery();
+
+if (isLoading) {
+  return <LoadingSpinner />;
+}
+
+if (error) {
+  return <ErrorMessage error={error} />;
+}
+```
+
+## Performance Guidelines
+
+### Optimization
+
+- Use React.memo() for expensive components
+- Implement proper dependency arrays in useEffect
+- Use useCallback and useMemo when appropriate
+- Lazy load components and routes
+- Optimize images and assets
+
+### Bundle Size
+
+- Use dynamic imports for large components
+- Tree shake unused imports
+- Minimize bundle size with proper code splitting
+
+## Security Guidelines
+
+### Data Handling
+
+- Sanitize user inputs
+- Validate data on both client and server
+- Use HTTPS for all API calls
+- Implement proper authentication
+- Handle sensitive data securely
+
+### XSS Prevention
+
+- Use React's built-in XSS protection
+- Sanitize HTML content when needed
+- Avoid dangerouslySetInnerHTML when possible
+
+## Testing Guidelines
+
+### Unit Tests
+
+- Write tests for utility functions
+- Test component behavior, not implementation
+- Use proper mocking for external dependencies
+- Test error scenarios
+
+### Integration Tests
+
+- Test API integrations
+- Test user workflows
+- Test error handling paths
+
+## Accessibility
+
+### Standards
+
+- Use semantic HTML elements
+- Implement proper ARIA labels
+- Ensure keyboard navigation
+- Provide alt text for images
+- Use proper color contrast
+
+### Screen Readers
+
+- Use proper heading hierarchy
+- Implement skip links
+- Provide descriptive link text
+- Use proper form labels
+
+## Code Quality
+
+### Linting
+
+- Follow ESLint rules
+- Use Prettier for formatting
+- Fix all linting errors before committing
+- Use TypeScript strict mode
+
+### Documentation
+
+- Document complex functions
+- Use JSDoc for public APIs
+- Keep README updated
+- Document component props
+
+## Git Workflow
+
+### Commits
+
+- Use conventional commit messages
+- Keep commits atomic and focused
+- Write descriptive commit messages
+- Reference issues in commit messages
+
+### Branches
+
+- Use feature branches for new work
+- Keep main branch stable
+- Use descriptive branch names
+- Delete merged branches
+
+## Environment & Configuration
+
+### Environment Variables
+
+- Use .env files for configuration
+- Never commit sensitive data
+- Use proper environment variable naming
+- Validate environment variables at startup
+
+### Build Process
+
+- Optimize for production builds
+- Use proper source maps for debugging
+- Implement proper caching strategies
+- Monitor bundle size
+
+## AI/ML Integration Guidelines
+
+### TensorFlow.js
+
+- Handle model loading errors gracefully
+- Implement proper model versioning
+- Use WebGL acceleration when available
+- Monitor model performance
+
+### OpenAI Integration
+
+- Implement proper rate limiting
+- Handle API quota limits
+- Cache responses when appropriate
+- Implement fallback mechanisms
+
+## Mobile & PWA
+
+### Progressive Web App
+
+- Implement proper service workers
+- Handle offline scenarios
+- Use proper caching strategies
+- Implement app-like experience
+
+### Mobile Optimization
+
+- Test on various screen sizes
+- Optimize touch interactions
+- Implement proper viewport settings
+- Use mobile-friendly UI patterns
+
+## Performance Monitoring
+
+### Metrics
+
+- Monitor Core Web Vitals
+- Track user interactions
+- Monitor API response times
+- Track error rates
+
+### Optimization
+
+- Use React DevTools Profiler
+- Monitor bundle size
+- Track memory usage
+- Optimize re-renders
+
+## Common Anti-Patterns to Avoid
+
+### ❌ Don't Do This
+
+```typescript
+// Don't use alert for errors
+alert('Error occurred');
+
+// Don't use any type
+const data: any = response.data;
+
+// Don't ignore errors
+try {
+  await apiCall();
+} catch (error) {
+  // Empty catch block
+}
+
+// Don't use inline styles
+<div style={{ color: 'red' }}>
+
+// Don't use index as key
+{items.map((item, index) => (
+  <div key={index}>
+```
+
+### ✅ Do This Instead
+
+```typescript
+// Use toast for user feedback
+toast.error('Error occurred');
+
+// Use proper typing
+const data: ApiResponse = response.data;
+
+// Handle errors properly
+try {
+  await apiCall();
+} catch (error) {
+  console.error('API Error:', error);
+  toast.error('Failed to load data');
+}
+
+// Use Tailwind classes
+<div className="text-red-500">
+
+// Use unique keys
+{items.map((item) => (
+  <div key={item.id}>
+```
+
+## File Naming Conventions
+
+### Components
+
+- Use PascalCase: `UserProfile.tsx`
+- Use descriptive names: `VideoPlayer.tsx`
+- Group related components: `components/VideoPlayer/index.tsx`
+
+### Utilities
+
+- Use camelCase: `formatDate.ts`
+- Use descriptive names: `apiHelpers.ts`
+- Group by functionality: `utils/date/`
+
+### Types
+
+- Use PascalCase: `UserTypes.ts`
+- Use descriptive names: `ApiResponse.ts`
+- Group by domain: `types/user/`
+
+## Import/Export Guidelines
+
+### Imports
+
+- Group imports by type (React, third-party, local)
+- Use absolute imports with @ alias
+- Avoid relative imports for deep nesting
+- Use named imports over default imports
+
+### Exports
+
+- Prefer named exports
+- Use index files for clean imports
+- Export types and interfaces
+- Use barrel exports for related items
+
+## State Management Patterns
+
+### Local State
+
+```typescript
+const [isLoading, setIsLoading] = useState(false);
+const [error, setError] = useState<string | null>(null);
+const [data, setData] = useState<DataType | null>(null);
+```
+
+### Global State (Redux)
+
+```typescript
+// Use RTK Query for server state
+export const userApi = createApi({
+  reducerPath: "userApi",
+  baseQuery: fetchBaseQuery({ baseUrl: "/api" }),
+  endpoints: (builder) => ({
+    getUsers: builder.query<User[], void>({
+      query: () => "users"
+    })
+  })
+});
+```
+
+### Zustand for Simple State
+
+```typescript
+interface GameStore {
+  score: number;
+  level: number;
+  incrementScore: () => void;
+}
+
+export const useGameStore = create<GameStore>((set) => ({
+  score: 0,
+  level: 1,
+  incrementScore: () => set((state) => ({ score: state.score + 1 }))
+}));
+```
+
+## Error Boundary Pattern
+
+```typescript
+class ErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+    console.error('Error caught by boundary:', error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return <ErrorFallback />;
+    }
+
+    return this.props.children;
+  }
+}
+```
+
+## Toast Notification Pattern
+
+```typescript
+import { toast } from "sonner";
+
+// Success notifications
+toast.success("Operation completed successfully");
+
+// Error notifications
+toast.error("Something went wrong. Please try again.");
+
+// Loading notifications
+const loadingToast = toast.loading("Processing...");
+// ... do work
+toast.dismiss(loadingToast);
+toast.success("Completed!");
+```
+
+## API Error Handling Pattern
+
+```typescript
+const handleApiCall = async () => {
+  try {
+    setIsLoading(true);
+    setError(null);
+
+    const result = await apiCall();
+    setData(result);
+    toast.success("Data loaded successfully");
+  } catch (error) {
+    console.error("API Error:", error);
+    setError("Failed to load data");
+    toast.error("Failed to load data. Please try again.");
+  } finally {
+    setIsLoading(false);
+  }
+};
+```
+
+## Form Validation Pattern
+
+```typescript
+import { z } from "zod";
+
+const formSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(8, "Password must be at least 8 characters")
+});
+
+type FormData = z.infer<typeof formSchema>;
+
+const handleSubmit = async (data: FormData) => {
+  try {
+    const validatedData = formSchema.parse(data);
+    await submitForm(validatedData);
+    toast.success("Form submitted successfully");
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      // Handle validation errors
+      error.errors.forEach((err) => {
+        toast.error(err.message);
+      });
+    } else {
+      toast.error("Submission failed");
+    }
+  }
+};
+```
+
+## Loading State Pattern
+
+```typescript
+const LoadingSpinner: React.FC = () => (
+  <div className="flex items-center justify-center p-4">
+    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#10ac8b]"></div>
+  </div>
+);
+
+const ErrorMessage: React.FC<{ error: unknown }> = ({ error }) => (
+  <div className="p-4 text-center text-red-500">
+    <p>Something went wrong. Please try again.</p>
+    {process.env.NODE_ENV === 'development' && (
+      <pre className="mt-2 text-xs">{JSON.stringify(error, null, 2)}</pre>
+    )}
+  </div>
+);
+```
+
+## Responsive Design Pattern
+
+```typescript
+// Use Tailwind responsive classes
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  <div className="p-4 bg-white rounded-lg shadow">
+    Content
+  </div>
+</div>
+
+// Use CSS custom properties for theming
+<div className="bg-white dark:bg-gray-800 text-gray-900 dark:text-white">
+  Content
+</div>
+```
+
+## Animation Pattern (Framer Motion)
+
+```typescript
+import { motion, AnimatePresence } from 'framer-motion';
+
+const AnimatedComponent: React.FC = () => (
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -20 }}
+    transition={{ duration: 0.3 }}
+  >
+    Content
+  </motion.div>
+);
+```
+
+## Remember
+
+- Always handle errors gracefully
+- Never use alert() for user feedback
+- Use proper TypeScript typing
+- Follow React best practices
+- Implement proper loading states
+- Use toast notifications for user feedback
+- Keep components focused and reusable
+- Test error scenarios
+- Monitor performance
+- Follow accessibility guidelines

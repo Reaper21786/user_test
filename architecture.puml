@@ -1,0 +1,115 @@
+@startuml EDGEUP AI Architecture
+
+!define RECTANGLE class
+
+skinparam backgroundColor white
+skinparam handwritten false
+skinparam monochrome false
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundCorner 8
+skinparam packageStyle rectangle
+
+skinparam rectangle {
+    BackgroundColor<<Frontend>> #E8F5E9
+    BackgroundColor<<Services>> #E3F2FD
+    BackgroundColor<<Data>> #FFEBEE
+    BorderColor black
+    ArrowColor black
+}
+
+rectangle "Frontend Layer" <<Frontend>> {
+    package "Core Components" {
+        [Authentication]
+        [Navigation/Sidebar]
+        [Gamification Elements]
+        [PDF Viewer]
+        [Video Player]
+        [AI Chat Interface]
+    }
+
+    package "Main Pages" {
+        [Dashboard]
+        [Skills System]
+        [Assessment System]
+        [Learning Resources]
+        [Schedule Management]
+        [AI Mentorship]
+        [AI Digital Twin]
+    }
+
+    package "State Management" {
+        [Game Store (zustand)]
+        [User Data]
+        [Learning Progress]
+    }
+}
+
+rectangle "Core Services" <<Services>> {
+    package "AI Features" {
+        [OpenAI Integration]
+        [Speech-to-Text]
+        [Text-to-Speech]
+        [Chat Completion]
+        [Question Generation]
+    }
+
+    package "Learning System" {
+        [VARK Assessment]
+        [PASCO Analysis]
+        [Skills Assessment]
+        [Progress Tracking]
+    }
+}
+
+database "Data Layer" <<Data>> {
+    package "Supabase" {
+        [User Profiles]
+        [Learning Progress]
+        [Skills Data]
+        [Test Results]
+        [Authentication System]
+        [Row Level Security]
+    }
+}
+
+package "Key Features" {
+    [Multi-language Support]
+    [Gamification]
+    [Adaptive Learning]
+    [AI Assistance]
+}
+
+package "External Services" {
+    [YouTube API]
+    [Unsplash Images]
+}
+
+' Connections
+[Core Components] --> [Main Pages]
+[Main Pages] --> [State Management]
+[Main Pages] --> [Core Services]
+[Core Services] --> [Data Layer]
+[OpenAI Integration] --> [AI Features]
+[Supabase] --> [Authentication System]
+[Key Features] --> [Core Services]
+[External Services] --> [Core Components]
+
+note right of [Multi-language Support]
+  Supports:
+  * English
+  * Hindi
+  * Tamil
+  * Telugu
+  * Malayalam
+end note
+
+note right of [OpenAI Integration]
+  Features:
+  * GPT-4 for chat
+  * Whisper for STT
+  * TTS for voice
+end note
+
+@enduml
